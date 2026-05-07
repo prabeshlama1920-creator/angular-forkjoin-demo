@@ -1,0 +1,86 @@
+
+<div class="spinner-wrapper" *ngIf="loading">
+
+  <div class="spinner-card">
+
+    <mat-spinner diameter="60"></mat-spinner>
+
+    <p class="loading-text">Loading data...</p>
+
+  </div>
+
+</div>
+
+<div *ngIf="!loading">
+
+  <!-- PRODUCT -->
+  <div *ngIf="product">
+
+    <h2>{{ product?.name }}</h2>
+
+    <p>
+      Price: ${{ product?.price }}
+    </p>
+
+  </div>
+
+  <!-- STOCK -->
+  <div *ngIf="inventory">
+
+    <h3>Inventory</h3>
+
+    <p>
+      Available:
+      {{ inventory?.available }}
+    </p>
+
+    <p>
+      Quantity:
+      {{ inventory?.quantity }}
+    </p>
+
+  </div>
+
+  <!-- REVIEWS -->
+  <div>
+
+    <h3>Reviews</h3>
+
+    <div *ngFor="let review of reviews">
+
+      <p>
+        <strong>
+          {{ review.username }}
+        </strong>
+      </p>
+
+      <p>
+        {{ review.comment }}
+      </p>
+
+      <p>
+        Rating: {{ review.rating }}
+      </p>
+
+      <hr>
+
+    </div>
+
+  </div>
+
+  <!-- RELATED PRODUCTS -->
+  <div>
+
+    <h3>Related Products</h3>
+
+    <div *ngFor="let item of relatedProducts">
+
+      <p>
+        {{ item.name }}
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
