@@ -1,0 +1,76 @@
+<div class="container">
+
+  <!-- =========================
+       SEARCH
+  ========================== -->
+  <mat-form-field appearance="outline" class="full-width">
+
+    <mat-label>Search Products</mat-label>
+
+    <input
+      matInput
+      [formControl]="searchControl"
+      placeholder="Search by name or category"
+    />
+
+  </mat-form-field>
+
+  <!-- =========================
+       SORT CONTROLS
+  ========================== -->
+  <div class="controls">
+
+    <mat-form-field appearance="outline">
+
+      <mat-label>Sort By</mat-label>
+
+      <mat-select (selectionChange)="onSortChange($event.value)">
+        <mat-option value="price">Price</mat-option>
+        <mat-option value="name">Name</mat-option>
+        <mat-option value="category">Category</mat-option>
+      </mat-select>
+
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="toggleDirection()">
+      Toggle Sort
+    </button>
+
+  </div>
+
+  <!-- =========================
+       LOADER
+  ========================== -->
+  <div *ngIf="loading" class="loader">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+
+  <!-- =========================
+       PRODUCTS
+  ========================== -->
+  <div *ngIf="!loading">
+
+    <div *ngFor="let product of products" class="card">
+
+      <h3>{{ product.name }}</h3>
+      <p>Category: {{ product.category }}</p>
+      <p>Price: {{ product.price }}</p>
+
+    </div>
+
+  </div>
+
+  <!-- =========================
+       MATERIAL PAGINATOR
+  ========================== -->
+  <mat-paginator
+    [length]="totalElements"
+    [pageSize]="pageSize"
+    [pageIndex]="currentPage"
+    [pageSizeOptions]="[5, 10, 20, 50]"
+    showFirstLastButtons
+    (page)="onPageChange($event)"
+  >
+  </mat-paginator>
+
+</div>
